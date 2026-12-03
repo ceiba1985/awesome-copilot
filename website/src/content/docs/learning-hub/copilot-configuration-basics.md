@@ -855,6 +855,15 @@ copilot -p "Summarize the architecture shown in these diagrams" \
 
 This is useful in automated pipelines where you want to pass visual or document context (screenshots, design specs, PDF reports) to the model without interactive file selection. Multiple `--attachment` flags can be specified to include several files at once.
 
+**`--extension-preload` and `--blind`** *(v1.0.120+)*: The repeatable `--extension-preload` flag loads trusted Node.js modules before extensions start in local CLI sessions. The `--blind` flag, used with `--model`, hides the selected model in the terminal, which is handy for blind model evaluations:
+
+```bash
+copilot --extension-preload ./my-preload.mjs
+copilot --model gpt-5 --blind
+```
+
+Remote-control launch flags (`--remote`, `--no-remote`, `--remote-export`, `--no-remote-export`) are also available; non-interactive runs with `--remote` warn on stderr because remote control needs an interactive session.
+
 The `COPILOT_HOME` environment variable sets the Copilot CLI configuration directory. It is the preferred replacement for the `--config-dir` flag, which is deprecated:
 
 ```bash
