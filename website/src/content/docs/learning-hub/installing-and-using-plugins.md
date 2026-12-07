@@ -213,6 +213,8 @@ Or from an interactive session:
 
 > **Deprecation notice**: Installing plugins directly from a GitHub repository URL, raw URL, or local file path (e.g., `copilot plugin install github/awesome-copilot`) is deprecated and will be removed in a future release. Use marketplace-based installation instead.
 
+> **New in Copilot CLI 1.0.121**: Marketplace plugins can also be installed from HTTPS ZIP archives, with optional SHA-256 verification of the downloaded archive. See the [Copilot CLI changelog](https://github.com/github/copilot-cli/blob/main/changelog.md) for details.
+
 ### From VS Code
 
 Browse to the plugin via `@agentPlugins` in the Extensions search view or via **Chat: Plugins** in the Command Palette, then click **Install**.
