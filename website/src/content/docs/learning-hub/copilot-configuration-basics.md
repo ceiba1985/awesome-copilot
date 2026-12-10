@@ -833,6 +833,12 @@ These flags apply only to the current invocation — your persisted sandbox pref
 
 **Sandbox auth settings** *(v1.0.79-8+, breaking change)*: The `/sandbox` configuration dialog now groups git, `gh`, and (on macOS) keychain settings under a new **Auth** tab. The underlying settings keys moved from `sandbox.gitAuth`/`sandbox.ghAuth` to `sandbox.auth.git`/`sandbox.auth.gh`. There is no automatic migration — the old keys are silently ignored in settings files, and SDK requests that still send them are rejected as invalid. Update any saved configuration to the new key names.
 
+**Per-platform sandbox filesystem rules** *(v1.0.124+)*: Set sandbox filesystem rules separately for Windows, Linux, and macOS using `sandbox.userPolicy.filesystem.platforms` in your CLI settings. The `/sandbox` dialog can also view and edit rules for a single operating system or for all of them without affecting other targets. This lets one shared `settings.json` carry OS-specific paths.
+
+**Voice dictation settings** *(v1.0.124+)*: You can use voice dictation to answer free-text prompts when Copilot asks a question. Set `voice.language` to tell dictation which language to expect rather than relying on automatic detection.
+
+**Remote MCP server OAuth scopes** *(v1.0.124+)*: Remote MCP servers can set `oauthScopes` without also specifying an `oauthClientId`.
+
 **`worktreeBaseRef` setting** *(v1.0.79-8+)*: Controls whether `/worktree`, `/worktree new`, and the `--worktree` startup flag create the new worktree from `HEAD` or from the remote default branch. All three now default to `HEAD`; previously `--worktree` defaulted to starting from the remote default branch. Set this in `/settings` if you want worktrees to branch from the remote default instead.
 
 The `--attachment` flag (available in prompt mode, `-p`) lets you attach files — images or native documents — to the initial prompt in non-interactive mode:
