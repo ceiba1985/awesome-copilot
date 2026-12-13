@@ -133,7 +133,7 @@ An AI agent is, in concrete terms, an LLM that runs in a loop, picks tools to ca
 When you start Copilot CLI for the first time in a folder, Copilot will prompt you for read access to the folder. You can choose to deny permissions (which will cause Copilot to exit), to allow for that session, or to approve and save that choice for all future sessions. In addition to access to the folder, Copilot will request permissions before running any potentially unsafe operations. You can choose to allow or deny these calls individually, approve for the current session, or to always allow the tool.
 
 > [!NOTE]
-> A [session][session-docs] is the conversation between launching `copilot` and exiting. Sessions are persisted, so you can pick one back up later with `/resume` or `copilot --continue`. Note that "approve for the rest of this session" approvals only apply to the current run; they reset when you exit and resume.
+> A [session][session-docs] is the conversation between launching `copilot` and exiting. Sessions are persisted, so you can pick one back up later with `/resume` or `copilot --continue`. To list local or remote sessions without opening the interactive CLI, run `copilot sessions list` (add `--json` for scripts). Note that "approve for the rest of this session" approvals only apply to the current run; they reset when you exit and resume.
 
 Copilot offers many [options to control permissions][permissions-docs], including:
 
@@ -150,6 +150,7 @@ Copilot offers many [options to control permissions][permissions-docs], includin
 | — | `--allow-all-tools` | Auto-approve every tool call (required for programmatic / scripted runs), but paths must still be approved. |
 | — | `--allow-all-paths` | Skip path verification and allow access to any file location. |
 | — | `--allow-url=URL` / `--deny-url=URL` | Allow or block specific URLs/domains for `web_fetch` and shell network calls. |
+| `/sandbox` | — | View and edit sandbox filesystem rules, including denied paths and per-OS entries. `/sandbox policy` shows the rules in effect. |
 
 > [!WARNING]
 > Enabling all tools (commonly referred to as **YOLO mode**) gives Copilot unrestricted ability to read, modify, and execute files, run shell commands, and call out to MCP servers without asking. A misinterpreted prompt or a prompt-injection attack via fetched content can result in data loss, leaked secrets, or destructive commands. Only use YOLO mode in [trusted, sandboxed environments][risk-mitigation] such as a container or disposable VM, and never in a directory containing credentials or unreviewed code.
