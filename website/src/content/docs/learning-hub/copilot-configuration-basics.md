@@ -525,6 +525,13 @@ The `/session delete` command removes sessions you no longer need:
 
 You can also press **x** on a highlighted session in the session picker (`--resume`) to delete it directly from the list.
 
+**`copilot sessions list`** *(v1.0.125+)*: List local or remote sessions from your shell without opening the interactive CLI. Add `--json` for script-friendly output:
+
+```bash
+copilot sessions list
+copilot sessions list --json
+```
+
 In the session picker, press **`s`** to cycle the sort order: relevance, last used, created, or name. The picker also shows the branch name and idle/in-use status for each session.
 
 **Sessions Sidebar and Tab** *(v1.0.76+)*: The Sessions Sidebar is a persistent panel for managing multiple concurrent sessions — switch between them, spawn new ones, and see their status at a glance, all without leaving your current session. As of v1.0.79, the Sessions Sidebar has graduated from experimental and is available by default alongside a dedicated **Sessions tab**. Enable or customize it in `/settings`:
@@ -832,6 +839,10 @@ These flags apply only to the current invocation — your persisted sandbox pref
 > **Breaking change (v1.0.79)**: The setting was renamed from `allowDevToolCaches` to `allowDevToolAccess`. If you previously set `allowDevToolCaches` to `false` to opt out, update your `settings.json` to use `allowDevToolAccess` — the old key is silently ignored.
 
 **Sandbox auth settings** *(v1.0.79-8+, breaking change)*: The `/sandbox` configuration dialog now groups git, `gh`, and (on macOS) keychain settings under a new **Auth** tab. The underlying settings keys moved from `sandbox.gitAuth`/`sandbox.ghAuth` to `sandbox.auth.git`/`sandbox.auth.gh`. There is no automatic migration — the old keys are silently ignored in settings files, and SDK requests that still send them are rejected as invalid. Update any saved configuration to the new key names.
+
+**Sandbox updates** *(v1.0.125+)*: `/sandbox policy` shows the operating system the sandbox runs on, configured filesystem rules by OS, and locked managed rules separately from the rules in effect. Filesystem rules you add with a native absolute path apply to the current operating system by default. On macOS, sandbox settings can also allow Mach service lookups and registrations by name or prefix.
+
+**Reasoning summaries** *(v1.0.126 pre-release)*: The `reasoningSummary` setting lets you choose automatic, concise, detailed, or no reasoning summaries in Copilot CLI.
 
 **`worktreeBaseRef` setting** *(v1.0.79-8+)*: Controls whether `/worktree`, `/worktree new`, and the `--worktree` startup flag create the new worktree from `HEAD` or from the remote default branch. All three now default to `HEAD`; previously `--worktree` defaulted to starting from the remote default branch. Set this in `/settings` if you want worktrees to branch from the remote default instead.
 
