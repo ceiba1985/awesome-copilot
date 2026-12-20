@@ -207,6 +207,14 @@ In addition to repository-level skills, GitHub Copilot CLI supports **personal s
 
 The `~/.agents/skills/` path aligns with the VS Code GitHub Copilot for Azure extension's default skill discovery path, while `~/.copilot/skills/` matches the Copilot CLI configuration directory. Both are supported for personal skills.
 
+### Project-Level Skills and MCP Config in `.copilot/`
+
+*(v1.0.129+)* In **trusted workspaces**, Copilot CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json` in the repository, alongside the user-level equivalents in `~/.copilot/`. Skills that use Copilot-specific frontmatter fields now load too; unknown fields produce a warning instead of the skill being skipped.
+
+### Saving Folder Access Across Sessions
+
+*(v1.0.129+)* Use `/add-dir <dir> --save` to remember a folder for future sessions in the same repository. View saved folders with `/list-dirs` and revoke access with `/remove-dir`.
+
 ### Pinning Model and Effort via `.github/copilot/settings.json`
 
 *(v1.0.70+)* A **trusted repository** can pin the model, reasoning effort level, and context tier for all sessions working in that repository by adding a `.github/copilot/settings.json` file. This is a team governance feature that ensures everyone uses a consistent model configuration without relying on individual user settings:
