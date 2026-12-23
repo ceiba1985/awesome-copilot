@@ -3,7 +3,7 @@ title: 'Installing and Using Plugins'
 description: 'Learn how to find, install, and manage plugins that extend GitHub Copilot CLI with reusable agents, skills, hooks, and integrations.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-28
+lastUpdated: 2026-12-23
 relatedArticles:
   - ./building-custom-agents.md
   - ./creating-effective-skills.md
@@ -311,6 +311,8 @@ See [Using the Copilot Coding Agent](../using-copilot-coding-agent/) for details
 
 That standard has since matured: on August 6, 2026, [**Agent Plugins 1.0**](https://agent-plugins.org/) launched as the open, cross-tool specification for this portable packaging format, with VS Code adopting it alongside Copilot CLI. A plugin that follows the standard is just a directory containing a `plugin.json` manifest, skills under `skills/`, and MCP server configuration in `mcp.json` — no per-tool repackaging required. VS Code and Copilot CLI both read the portable parts of the package, and each also reads its own tool-specific components from a dedicated namespace (for example, `com.github.copilot/` for Copilot-specific agents, hooks, and canvas extensions). A client that doesn't recognize a given namespace simply ignores it, so one plugin package can stay portable while still bringing custom agents, slash commands, and hooks to every tool that supports the namespace.
 
+*(v1.0.128+)* Copilot CLI supports **Agent Plugins 1.1**, which adds portable hooks and skills, plus MCP profiles and extensions. *(v1.0.129+)* Skills in these plugins that use Copilot-specific frontmatter fields load normally, and unknown fields produce a warning instead of causing the skill to be skipped.
+
 ### What This Means for You
 
 If you encounter a plugin from the broader AI ecosystem (outside GitHub's own marketplace) that ships with an Agent Plugins / Open Plugin Spec manifest, you can install it directly:
@@ -364,5 +366,7 @@ A: The plugin's agents, skills, and hooks are removed from Copilot, and any cach
 - **Create Skills**: [Creating Effective Skills](../creating-effective-skills/) — Build skills that can be included in plugins
 - **Build Agents**: [Building Custom Agents](../building-custom-agents/) — Create agents to package in plugins
 - **Add Hooks**: [Automating with Hooks](../automating-with-hooks/) — Configure hooks for plugin automation
+- **Read the Specification**: [Agent Plugins](https://agent-plugins.org/) — The open plugin packaging standard
+- **Release Notes**: [Copilot CLI changelog](https://github.com/github/copilot-cli/blob/main/changelog.md) — Track plugin changes in the CLI
 
 ---

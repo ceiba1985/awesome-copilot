@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-19
+lastUpdated: 2026-12-23
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -206,6 +206,8 @@ In addition to repository-level skills, GitHub Copilot CLI supports **personal s
 ```
 
 The `~/.agents/skills/` path aligns with the VS Code GitHub Copilot for Azure extension's default skill discovery path, while `~/.copilot/skills/` matches the Copilot CLI configuration directory. Both are supported for personal skills.
+
+*(v1.0.129+)* In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/`, in addition to `.github/skills/`.
 
 ### Pinning Model and Effort via `.github/copilot/settings.json`
 
@@ -455,6 +457,8 @@ The model picker opens in a **full-screen view** with inline reasoning effort ad
 
 **Session-scoped model selection** *(v1.0.79+)*: `/model` now changes the model for the **current session only** by default. Use `/config model` to set the default model for future sessions — previously `/model` changed both at once, which made it easy to accidentally change your global default while just trying something out in one session.
 
+**Retired or disabled models** *(v1.0.128+)*: If your current model is retired or disabled for your account, the CLI switches to an available Copilot model.
+
 **Auto mode and server-side model routing** (v1.0.43+): When you select **Auto** as your model, the CLI uses server-side model routing for real-time model selection. Instead of locking in a single model at session start, Auto mode evaluates each request and routes it to the most appropriate model dynamically. This means straightforward questions can be handled by a faster model while complex reasoning tasks are automatically escalated — without you needing to switch models manually.
 
 **Model family aliases** (v1.0.64+): Instead of typing a full model name, you can use short family aliases in the model setting: `opus`, `sonnet`, `haiku` (Anthropic), and `gpt`, `gemini` (Google/OpenAI). The CLI resolves the alias to the latest available model in that family. This is especially useful in scripts or configuration files where you want to track the best model in a family without hardcoding a version string. Recent models available include **Claude Opus 5** (v1.0.75+), the latest in Anthropic's Opus family for the most demanding tasks, **Grok 4.5** (v1.0.76+) from xAI, and **Gemini 3.7 Flash** (v1.0.81+). **Grok 4.6** (v1.0.81+) also gains support for the `xhigh` reasoning effort level, one step above `high`, for the most demanding reasoning tasks.
@@ -468,6 +472,20 @@ The model picker opens in a **full-screen view** with inline reasoning effort ad
 ```
 
 When you leave plan mode, the CLI automatically reverts to your session model. This pairing works well with repository model pinning — you can enforce a high-quality model for implementation while allowing a lighter model during exploration and planning.
+
+### Additional Directory Access
+
+Use `/add-dir <dir>` to let Copilot work with a folder outside the current workspace. *(v1.0.129+)* Add `--save` to keep that access for future sessions in the same repository (eligible permission prompts offer this too):
+
+```
+/add-dir ../shared-library --save
+/list-dirs                          # view saved folders
+/remove-dir ../shared-library       # revoke access
+```
+
+Save only folders you're comfortable exposing to future sessions, and review the list periodically.
+
+**Invalid settings** *(v1.0.129+)*: The CLI shows actionable errors for malformed `settings.json` and warnings for invalid settings. Non-interactive runs exit with an error on malformed JSON instead of silently ignoring it.
 
 ### CLI Session Commands
 
@@ -931,3 +949,4 @@ Now that you understand Copilot configuration, explore how to create powerful cu
 - **[Defining Custom Instructions](../defining-custom-instructions/)** - Create persistent context for your projects
 - **[Creating Effective Skills](../creating-effective-skills/)** - Build reusable task folders with bundled assets
 - **[Building Custom Agents](../building-custom-agents/)** - Develop specialized assistants
+- **[Copilot CLI changelog](https://github.com/github/copilot-cli/blob/main/changelog.md)** - Track new and changed configuration options
