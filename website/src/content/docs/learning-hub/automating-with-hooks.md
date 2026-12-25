@@ -3,7 +3,7 @@ title: 'Automating with Hooks'
 description: 'Learn how to use hooks to automate lifecycle events like formatting, linting, and governance checks during Copilot agent sessions.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-28
+lastUpdated: 2026-12-25
 estimatedReadingTime: '8 minutes'
 tags:
   - hooks
@@ -207,6 +207,8 @@ Hooks support two types: `"command"` for running local shell scripts, and `"http
 > **Important (v1.0.36+)**: Prior to v1.0.36, the `matcher` field was silently ignored — hooks with a `matcher` fired for all tool calls regardless of the regex. After upgrading to v1.0.36 or later, only tool calls whose name fully matches the `matcher` regex will trigger the hook. Review any existing `preToolUse`/`postToolUse` hooks that use `matcher` to ensure they still fire as expected.
 
 > **Fix (v1.0.63+)**: A bug caused `postToolUse` matchers using pipe-separated patterns (e.g., `"matcher": "Edit|Write"`) to be silently dropped, so hooks targeting multiple tools were incorrectly firing for all tool calls. This is fixed in v1.0.63 — `postToolUse` matchers now work correctly. If you rely on a formatter or linter that runs after specific tools, upgrade to v1.0.63 or later to ensure it fires only when intended.
+
+> **Breaking change (v1.0.130 pre-release)**: `permissionRequest` hooks now receive MCP tool names as `server-tool` (matching tool-use hooks) instead of `server/tool`. Update any MCP `permissionRequest` matchers and scripts.
 
 **cwd**: Working directory for the command (relative to repository root).
 

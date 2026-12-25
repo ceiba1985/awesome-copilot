@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-19
+lastUpdated: 2026-12-25
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -206,6 +206,8 @@ In addition to repository-level skills, GitHub Copilot CLI supports **personal s
 ```
 
 The `~/.agents/skills/` path aligns with the VS Code GitHub Copilot for Azure extension's default skill discovery path, while `~/.copilot/skills/` matches the Copilot CLI configuration directory. Both are supported for personal skills.
+
+*(v1.0.129+)* In trusted workspaces, the CLI also loads project skills from `.copilot/skills/` in the repository.
 
 ### Pinning Model and Effort via `.github/copilot/settings.json`
 
@@ -525,6 +527,8 @@ The `/session delete` command removes sessions you no longer need:
 
 You can also press **x** on a highlighted session in the session picker (`--resume`) to delete it directly from the list.
 
+*(v1.0.130 pre-release)* Run `copilot --resume-all` to reopen the local sessions you had loaded when you last quit in the current folder.
+
 In the session picker, press **`s`** to cycle the sort order: relevance, last used, created, or name. The picker also shows the branch name and idle/in-use status for each session.
 
 **Sessions Sidebar and Tab** *(v1.0.76+)*: The Sessions Sidebar is a persistent panel for managing multiple concurrent sessions — switch between them, spawn new ones, and see their status at a glance, all without leaving your current session. As of v1.0.79, the Sessions Sidebar has graduated from experimental and is available by default alongside a dedicated **Sessions tab**. Enable or customize it in `/settings`:
@@ -782,6 +786,24 @@ gh copilot --effort high "Refactor the authentication module"
 ```
 
 Accepted values are `low`, `medium`, and `high`. You can also set a default via the `effortLevel` config setting.
+
+### Saved Directory Access
+
+*(v1.0.129+)* `/add-dir` grants access to a folder outside your working directory. Add `--save` (or use an eligible permission prompt) to keep that access for future sessions in the same repository:
+
+```
+/add-dir ../shared-libs --save
+/list-dirs                    # view allowed and saved folders
+/remove-dir ../shared-libs    # revoke access
+```
+
+### Flex Service Tier
+
+*(v1.0.130 pre-release)* In prompt mode, `--service-tier flex` requests lower-cost processing on supported models. It suits non-urgent scripted tasks:
+
+```bash
+copilot -p "Summarize open TODOs in this repo" --service-tier flex
+```
 
 ### CLI Startup Flags
 

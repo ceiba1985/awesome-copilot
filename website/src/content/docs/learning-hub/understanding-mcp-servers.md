@@ -3,7 +3,7 @@ title: 'Understanding MCP Servers'
 description: 'Learn how Model Context Protocol servers extend GitHub Copilot with access to external tools, databases, and APIs.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-28
+lastUpdated: 2026-12-25
 estimatedReadingTime: '8 minutes'
 tags:
   - mcp
@@ -67,6 +67,7 @@ MCP servers are configured per-workspace. GitHub Copilot CLI discovers server de
 |------|-------|-------|
 | `.mcp.json` | Repository root | Preferred for repo-shared configuration |
 | `.github/mcp.json` | Repository `.github/` folder | Auto-loaded workspace config (v1.0.61+) |
+| `.copilot/mcp-config.json` | Repository `.copilot/` folder | Loaded in trusted workspaces (v1.0.129+) |
 | `.vscode/mcp.json` | VS Code workspace | VS Code–compatible workspace config |
 | `devcontainer.json` | Dev container | Available when running inside a container |
 
@@ -91,6 +92,8 @@ Example `.mcp.json` or `.vscode/mcp.json`:
   }
 }
 ```
+
+> **OAuth callback paths (v1.0.129+)**: Remote MCP servers that require a specific OAuth callback path can set it with `auth.redirectPath` in the server configuration.
 
 > **Protocol update (v1.0.81+)**: GitHub Copilot CLI, the SDK, IDE integrations, and in-memory clients now support the **MCP 2026-07-28 specification**, keeping compatibility current with the latest Model Context Protocol servers as they adopt the new spec revision.
 
