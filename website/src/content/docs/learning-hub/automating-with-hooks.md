@@ -3,7 +3,7 @@ title: 'Automating with Hooks'
 description: 'Learn how to use hooks to automate lifecycle events like formatting, linting, and governance checks during Copilot agent sessions.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-28
+lastUpdated: 2026-12-26
 estimatedReadingTime: '8 minutes'
 tags:
   - hooks
@@ -262,6 +262,8 @@ automatically before the agent commits changes.
 ## Practical Examples
 
 ### Auto-Approve Permissions in CI with PermissionRequest
+
+> **Breaking change (v1.0.130 prerelease)**: `permissionRequest` hooks now receive the same MCP tool name as tool-use hooks: `server-tool` instead of `server/tool`. Update any matchers or scripts that expect the slash form. See the [Copilot CLI releases](https://github.com/github/copilot-cli/releases).
 
 The `PermissionRequest` hook fires when the CLI shows a permission prompt to the user — for example, when the agent wants to run a shell command for the first time. Unlike `preToolUse` (which can block specific tool *calls*), `PermissionRequest` intercepts the permission approval UI itself, making it ideal for **headless and CI environments** where no one is available to click "Allow".
 

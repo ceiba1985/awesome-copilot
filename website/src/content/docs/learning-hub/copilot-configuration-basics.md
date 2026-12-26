@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-19
+lastUpdated: 2026-12-26
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -515,6 +515,12 @@ copilot --name "auth-refactor"          # start a session with a given name
 copilot --resume="auth-refactor"        # resume that session by name
 ```
 
+To reopen all the local sessions you had loaded when you last quit in the current folder, use `--resume-all` *(v1.0.130 prerelease)*:
+
+```bash
+copilot --resume-all
+```
+
 The `/session delete` command removes sessions you no longer need:
 
 ```
@@ -826,6 +832,12 @@ copilot --no-sandbox -p "Set up development environment with system tools"
 ```
 
 These flags apply only to the current invocation — your persisted sandbox preference remains unchanged.
+
+The `--service-tier flex` flag *(v1.0.130 prerelease)* requests lower-cost processing in prompt mode on supported models. It has a configurable timeout and can optionally fall back to the standard tier, which suits automation that isn't time-sensitive:
+
+```bash
+copilot --service-tier flex -p "Summarize the open TODOs in this repository"
+```
 
 **`allowDevToolAccess` sandbox setting** *(v1.0.78+ as `allowDevToolCaches`, renamed to `allowDevToolAccess` in v1.0.79 — breaking change)*: When the sandbox is enabled, this setting grants sandboxed builds access to toolchain caches, registries, config files, and installs (npm cache, pip cache, Go module cache, etc.) so builds work without extra setup. Set it to `false` in `/settings` to opt out if you want a stricter sandbox that blocks all toolchain access.
 
