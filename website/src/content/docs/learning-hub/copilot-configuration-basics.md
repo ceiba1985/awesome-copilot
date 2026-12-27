@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-19
+lastUpdated: 2026-12-27
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -459,6 +459,14 @@ The model picker opens in a **full-screen view** with inline reasoning effort ad
 
 **Model family aliases** (v1.0.64+): Instead of typing a full model name, you can use short family aliases in the model setting: `opus`, `sonnet`, `haiku` (Anthropic), and `gpt`, `gemini` (Google/OpenAI). The CLI resolves the alias to the latest available model in that family. This is especially useful in scripts or configuration files where you want to track the best model in a family without hardcoding a version string. Recent models available include **Claude Opus 5** (v1.0.75+), the latest in Anthropic's Opus family for the most demanding tasks, **Grok 4.5** (v1.0.76+) from xAI, and **Gemini 3.7 Flash** (v1.0.81+). **Grok 4.6** (v1.0.81+) also gains support for the `xhigh` reasoning effort level, one step above `high`, for the most demanding reasoning tasks.
 
+**Claude 5.6 models** *(v1.0.130 prerelease)*: Copilot CLI adds support for **Claude Opus 5.6** and **Claude Sonnet 5.6**. Check the `/model` picker to see what your account can use.
+
+**Flex service tier** *(v1.0.130 prerelease)*: In prompt mode (`-p`), `--service-tier flex` requests lower-cost processing on supported models. The timeout is configurable, and you can optionally fall back to the standard tier. It suits scripts and batch jobs that can tolerate slower responses:
+
+```bash
+copilot -p "Summarize the changes in the last 10 commits" --service-tier flex
+```
+
 **Plan mode model** *(v1.0.74+)*: When using plan mode (which blocks file mutations and keeps changes in a planning phase), you can assign a *separate* model specifically for planning — different from your regular session model. This lets you use a fast, cost-effective model for plan drafting while keeping a more capable model on standby for the implementation phase:
 
 ```
@@ -514,6 +522,8 @@ You can also name a session at startup with the `--name` flag, and resume it by 
 copilot --name "auth-refactor"          # start a session with a given name
 copilot --resume="auth-refactor"        # resume that session by name
 ```
+
+*(v1.0.130 prerelease)* To pick up where you left off with several sessions, `copilot --resume-all` reopens the local sessions you had loaded when you last quit in the current folder.
 
 The `/session delete` command removes sessions you no longer need:
 
