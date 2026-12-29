@@ -3,7 +3,7 @@ title: 'Understanding MCP Servers'
 description: 'Learn how Model Context Protocol servers extend GitHub Copilot with access to external tools, databases, and APIs.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-28
+lastUpdated: 2026-12-29
 estimatedReadingTime: '8 minutes'
 tags:
   - mcp
@@ -345,6 +345,10 @@ GitHub organizations can enforce a policy that restricts which third-party MCP s
 - A **warning is shown** if a configured MCP server is blocked by the policy, so you know which servers are restricted before expecting them to work.
 
 If you see a warning that an MCP server is blocked, contact your organization administrator to find out which servers are on the allowlist, or switch to an approved alternative.
+
+### Separate Token for the Built-in GitHub MCP Server
+
+In Copilot CLI *(v1.0.130 pre-releases)*, set the `COPILOT_GITHUB_MCP_TOKEN` environment variable to authenticate the built-in GitHub MCP server separately from Copilot requests. Scope the token to only the access your tasks need, and keep it out of source control. See the [Copilot CLI releases](https://github.com/github/copilot-cli/releases) for availability.
 
 ## Common Questions
 

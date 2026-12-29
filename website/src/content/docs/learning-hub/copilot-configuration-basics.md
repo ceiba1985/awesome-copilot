@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-19
+lastUpdated: 2026-12-29
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -514,6 +514,8 @@ You can also name a session at startup with the `--name` flag, and resume it by 
 copilot --name "auth-refactor"          # start a session with a given name
 copilot --resume="auth-refactor"        # resume that session by name
 ```
+
+To pick up where you left off with several sessions, `copilot --resume-all` *(v1.0.130 pre-releases)* reopens the local sessions you had loaded when you last quit in the current folder. See the [Copilot CLI releases](https://github.com/github/copilot-cli/releases) for availability.
 
 The `/session delete` command removes sessions you no longer need:
 
