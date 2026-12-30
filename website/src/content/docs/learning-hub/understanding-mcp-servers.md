@@ -3,7 +3,7 @@ title: 'Understanding MCP Servers'
 description: 'Learn how Model Context Protocol servers extend GitHub Copilot with access to external tools, databases, and APIs.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-28
+lastUpdated: 2026-12-30
 estimatedReadingTime: '8 minutes'
 tags:
   - mcp
@@ -214,6 +214,10 @@ Some MCP servers require authentication to connect to protected resources. GitHu
 - **`${input:variableName}` prompts**: VS Code will prompt for these values at runtime, keeping secrets out of committed files.
 
 > **Tip**: If your MCP server uses OAuth with Dynamic Client Registration but hosts its authorization metadata at a non-standard URL (as some enterprise servers like Atlassian Rovo do), Copilot CLI handles this automatically.
+
+### Authenticating the Built-in GitHub MCP Server Separately
+
+*(v1.0.130+, in prerelease at time of writing)* Set the `COPILOT_GITHUB_MCP_TOKEN` environment variable to authenticate Copilot CLI's built-in GitHub MCP server separately from Copilot requests. This is useful when GitHub tool access should use a different token from the one used for Copilot itself. See the [Copilot CLI releases](https://github.com/github/copilot-cli/releases) for details.
 
 ## How Agents Use MCP Tools
 
