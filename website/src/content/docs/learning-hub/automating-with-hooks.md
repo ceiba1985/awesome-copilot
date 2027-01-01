@@ -3,7 +3,7 @@ title: 'Automating with Hooks'
 description: 'Learn how to use hooks to automate lifecycle events like formatting, linting, and governance checks during Copilot agent sessions.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-28
+lastUpdated: 2027-01-01
 estimatedReadingTime: '8 minutes'
 tags:
   - hooks
@@ -664,6 +664,10 @@ A: There are several supported locations, loaded in order of precedence:
 - **Legacy config**: `config.json` (also supported)
 
 For team-wide hooks that everyone should use, `.github/hooks/` is the recommended location as it is version-controlled and shared automatically.
+
+**Q: How do I turn hooks off?**
+
+A: Set `disableAllHooks` to `true`. In your user settings, it disables user, repository, and plugin hooks across all repositories (v1.0.130 pre-release builds). Enterprise policy hooks can't be disabled this way.
 
 **Q: Can hooks access the user's prompt text?**
 
