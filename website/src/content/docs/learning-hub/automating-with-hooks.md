@@ -3,7 +3,7 @@ title: 'Automating with Hooks'
 description: 'Learn how to use hooks to automate lifecycle events like formatting, linting, and governance checks during Copilot agent sessions.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-28
+lastUpdated: 2027-01-02
 estimatedReadingTime: '8 minutes'
 tags:
   - hooks
@@ -609,6 +609,10 @@ You can also reference these paths as template variables in your hook configurat
 ```
 
 This is useful for plugins that bundle scripts or data files alongside their hooks, since `{{plugin_data_dir}}` always points to the correct installed location regardless of where the plugin is installed.
+
+## Disabling Hooks
+
+*(v1.0.130 pre-release)* Setting `disableAllHooks` in your user settings turns off user, repository, and plugin hooks across all repositories. Enterprise policy hooks can't be disabled this way. See the [Copilot CLI releases](https://github.com/github/copilot-cli/releases) for release status.
 
 ## Writing Hook Scripts
 
